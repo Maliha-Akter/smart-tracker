@@ -1,0 +1,6 @@
+Purchase|pen
+|2025-08-29
+Plan|brush|2025-08-29
+Purchase|pen|2025-08-29
+Purchase|flower|2025-08-29
+Plan|tree|2025-08-30

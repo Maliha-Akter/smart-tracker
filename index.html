@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart To-Do & Purchase Tracker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+            padding: 0;
+            margin: 0;
+        }
+        header {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        a {
+            text-decoration: none;
+            color: #fff;
+            background: #ff7f50;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        a:hover {
+            background: #ff4500;
+        }
+        .entry {
+            background: white;
+            border-left: 6px solid #2575fc;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .entry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        .type { font-weight: bold; color: #2575fc; }
+        .date { color: #555; font-size: 0.9em; }
+        h2 { color: #333; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <header>Smart To-Do & Purchase Tracker</header>
+    <main>
+        <a href="/add">Add New Entry</a>
+
+        <h2>Purchases (Last 30 Days)</h2>
+        {% if purchases|length == 0 %}
+            <p>No purchases yet!</p>
+        {% else %}
+            {% for p in purchases %}
+                <div class="entry">
+                    <span class="type">{{ p[0] }}</span>: {{ p[1] }}<br>
+                    <span class="date">{{ p[2] }}</span>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <h2>Future Plans</h2>
+        {% if plans|length == 0 %}
+            <p>No plans yet!</p>
+        {% else %}
+            {% for p in plans %}
+                <div class="entry">
+                    <span class="type">{{ p[0] }}</span>: {{ p[1] }}<br>
+                    <span class="date">{{ p[2] }}</span>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </main>
+</body>
+</html>
